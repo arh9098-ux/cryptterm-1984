@@ -1,0 +1,53 @@
+.topbar {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  background-color: #070b07;
+  padding: 4px 8px;
+  border-bottom: 1px solid var(--theme-color);
+  font-family: monospace;
+}
+
+.topbar__item {
+  display: inline-flex;
+  align-items: center;
+}
+
+.topbar__divider {
+  color: var(--theme-color);
+  opacity: 0.5;
+  padding: 0 6px;
+  font-family: monospace;
+  user-select: none;
+}
+
+.topbar__btn {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  font-family: monospace;
+  font-size: 0.875rem;
+  color: var(--theme-color);
+  text-shadow:
+    0 0 4px var(--theme-color),
+    0 0 8px var(--theme-color);
+  padding: 2px 6px;
+  letter-spacing: 0.03em;
+  transition: text-shadow 0.1s ease, opacity 0.1s ease;
+}
+
+.topbar__btn:hover {
+  text-shadow:
+    0 0 6px var(--theme-color),
+    0 0 14px var(--theme-color),
+    0 0 24px var(--theme-color);
+}
+
+.topbar__btn:active {
+  opacity: 0.7;
+}
+
+.topbar__btn:focus-visible {
+  outline: 1px solid var(--theme-color);
+  outline-offset: 2px;
+}

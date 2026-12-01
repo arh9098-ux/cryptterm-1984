@@ -1,0 +1,14 @@
+{
+  "enabled": true,
+  "name": "Standards and Tests on Save",
+  "description": "When a source file changes, run the tests and check CryptTerm 1984 project standards.",
+  "version": "1",
+  "when": {
+    "type": "fileEdited",
+    "patterns": ["src/**/*.ts", "src/**/*.tsx", "src/**/*.css"]
+  },
+  "then": {
+    "type": "askAgent",
+    "prompt": "A source file changed. Run `npx.cmd vitest --run` and report failures. Then check the cryptterm-standards steering rules against the change: monospace font only, no external UI frameworks, code only under src/components, src/utils and src/data, and every feature reachable by both a typed command and its top button (notes/F1, focus/F2, cards/F3, theme/F4, sound/F5). Report only violations and keep the answer short."
+  }
+}
