@@ -1,0 +1,619 @@
+{
+  "pbtResults": {},
+  "executionHistory": {
+    "1. Scaffold the Vite + React + TypeScript project": [
+      {
+        "executionId": "181ad4c8-6661-457f-972b-c64a86e828c3",
+        "chatSessionId": "sess_a72ecea4-14d5-4fc6-a43e-d319f3a4a8e0",
+        "timestamp": 1795686156464
+      },
+      {
+        "executionId": "181ad4c8-6661-457f-972b-c64a86e828c3",
+        "chatSessionId": "sess_a72ecea4-14d5-4fc6-a43e-d319f3a4a8e0",
+        "timestamp": 1795686158970
+      },
+      {
+        "executionId": "181ad4c8-6661-457f-972b-c64a86e828c3",
+        "chatSessionId": "sess_a72ecea4-14d5-4fc6-a43e-d319f3a4a8e0",
+        "timestamp": 1795686471211
+      }
+    ],
+    "2.1 Create `src/data/types.ts` with all exported types and constants": [
+      {
+        "executionId": "181ad4c8-6661-457f-972b-c64a86e828c3",
+        "chatSessionId": "sess_a72ecea4-14d5-4fc6-a43e-d319f3a4a8e0",
+        "timestamp": 1795686156472
+      },
+      {
+        "executionId": "181ad4c8-6661-457f-972b-c64a86e828c3",
+        "chatSessionId": "sess_a72ecea4-14d5-4fc6-a43e-d319f3a4a8e0",
+        "timestamp": 1795686473059
+      },
+      {
+        "executionId": "181ad4c8-6661-457f-972b-c64a86e828c3",
+        "chatSessionId": "sess_a72ecea4-14d5-4fc6-a43e-d319f3a4a8e0",
+        "timestamp": 1795686832522
+      }
+    ],
+    "2.2 Create `src/data/defaultContent.ts` with starter data": [
+      {
+        "executionId": "181ad4c8-6661-457f-972b-c64a86e828c3",
+        "chatSessionId": "sess_a72ecea4-14d5-4fc6-a43e-d319f3a4a8e0",
+        "timestamp": 1795686156481
+      },
+      {
+        "executionId": "181ad4c8-6661-457f-972b-c64a86e828c3",
+        "chatSessionId": "sess_a72ecea4-14d5-4fc6-a43e-d319f3a4a8e0",
+        "timestamp": 1795686474889
+      },
+      {
+        "executionId": "181ad4c8-6661-457f-972b-c64a86e828c3",
+        "chatSessionId": "sess_a72ecea4-14d5-4fc6-a43e-d319f3a4a8e0",
+        "timestamp": 1795686836084
+      }
+    ],
+    "2.3 Create `src/data/commands.ts` with command metadata": [
+      {
+        "executionId": "181ad4c8-6661-457f-972b-c64a86e828c3",
+        "chatSessionId": "sess_a72ecea4-14d5-4fc6-a43e-d319f3a4a8e0",
+        "timestamp": 1795686156489
+      },
+      {
+        "executionId": "181ad4c8-6661-457f-972b-c64a86e828c3",
+        "chatSessionId": "sess_a72ecea4-14d5-4fc6-a43e-d319f3a4a8e0",
+        "timestamp": 1795686476259
+      },
+      {
+        "executionId": "181ad4c8-6661-457f-972b-c64a86e828c3",
+        "chatSessionId": "sess_a72ecea4-14d5-4fc6-a43e-d319f3a4a8e0",
+        "timestamp": 1795686834192
+      }
+    ],
+    "3.1 Write `src/utils/storage.ts`": [
+      {
+        "executionId": "181ad4c8-6661-457f-972b-c64a86e828c3",
+        "chatSessionId": "sess_a72ecea4-14d5-4fc6-a43e-d319f3a4a8e0",
+        "timestamp": 1795686156496
+      },
+      {
+        "executionId": "181ad4c8-6661-457f-972b-c64a86e828c3",
+        "chatSessionId": "sess_a72ecea4-14d5-4fc6-a43e-d319f3a4a8e0",
+        "timestamp": 1795686837905
+      },
+      {
+        "executionId": "181ad4c8-6661-457f-972b-c64a86e828c3",
+        "chatSessionId": "sess_a72ecea4-14d5-4fc6-a43e-d319f3a4a8e0",
+        "timestamp": 1795686898465
+      }
+    ],
+    "4.1 Write `src/utils/starterData.ts`": [
+      {
+        "executionId": "181ad4c8-6661-457f-972b-c64a86e828c3",
+        "chatSessionId": "sess_a72ecea4-14d5-4fc6-a43e-d319f3a4a8e0",
+        "timestamp": 1795686156502
+      },
+      {
+        "executionId": "181ad4c8-6661-457f-972b-c64a86e828c3",
+        "chatSessionId": "sess_a72ecea4-14d5-4fc6-a43e-d319f3a4a8e0",
+        "timestamp": 1795686900024
+      },
+      {
+        "executionId": "181ad4c8-6661-457f-972b-c64a86e828c3",
+        "chatSessionId": "sess_a72ecea4-14d5-4fc6-a43e-d319f3a4a8e0",
+        "timestamp": 1795686932069
+      }
+    ],
+    "5.1 Write `src/utils/commandRouter.ts`": [
+      {
+        "executionId": "181ad4c8-6661-457f-972b-c64a86e828c3",
+        "chatSessionId": "sess_a72ecea4-14d5-4fc6-a43e-d319f3a4a8e0",
+        "timestamp": 1795686156510
+      },
+      {
+        "executionId": "181ad4c8-6661-457f-972b-c64a86e828c3",
+        "chatSessionId": "sess_a72ecea4-14d5-4fc6-a43e-d319f3a4a8e0",
+        "timestamp": 1795686939140
+      },
+      {
+        "executionId": "181ad4c8-6661-457f-972b-c64a86e828c3",
+        "chatSessionId": "sess_a72ecea4-14d5-4fc6-a43e-d319f3a4a8e0",
+        "timestamp": 1795686975078
+      }
+    ],
+    "6.1 Write `src/utils/exportImport.ts`": [
+      {
+        "executionId": "181ad4c8-6661-457f-972b-c64a86e828c3",
+        "chatSessionId": "sess_a72ecea4-14d5-4fc6-a43e-d319f3a4a8e0",
+        "timestamp": 1795686156516
+      },
+      {
+        "executionId": "181ad4c8-6661-457f-972b-c64a86e828c3",
+        "chatSessionId": "sess_a72ecea4-14d5-4fc6-a43e-d319f3a4a8e0",
+        "timestamp": 1795686977538
+      },
+      {
+        "executionId": "181ad4c8-6661-457f-972b-c64a86e828c3",
+        "chatSessionId": "sess_a72ecea4-14d5-4fc6-a43e-d319f3a4a8e0",
+        "timestamp": 1795687014115
+      }
+    ],
+    "7. Implement `audioEngine.ts` utility": [
+      {
+        "executionId": "181ad4c8-6661-457f-972b-c64a86e828c3",
+        "chatSessionId": "sess_a72ecea4-14d5-4fc6-a43e-d319f3a4a8e0",
+        "timestamp": 1795686156522
+      },
+      {
+        "executionId": "181ad4c8-6661-457f-972b-c64a86e828c3",
+        "chatSessionId": "sess_a72ecea4-14d5-4fc6-a43e-d319f3a4a8e0",
+        "timestamp": 1795687017017
+      },
+      {
+        "executionId": "181ad4c8-6661-457f-972b-c64a86e828c3",
+        "chatSessionId": "sess_a72ecea4-14d5-4fc6-a43e-d319f3a4a8e0",
+        "timestamp": 1795687405498
+      }
+    ],
+    "8.1 Write note CRUD and search helpers in `src/utils/noteUtils.ts`": [
+      {
+        "executionId": "181ad4c8-6661-457f-972b-c64a86e828c3",
+        "chatSessionId": "sess_a72ecea4-14d5-4fc6-a43e-d319f3a4a8e0",
+        "timestamp": 1795686156529
+      },
+      {
+        "executionId": "181ad4c8-6661-457f-972b-c64a86e828c3",
+        "chatSessionId": "sess_a72ecea4-14d5-4fc6-a43e-d319f3a4a8e0",
+        "timestamp": 1795687407358
+      },
+      {
+        "executionId": "181ad4c8-6661-457f-972b-c64a86e828c3",
+        "chatSessionId": "sess_a72ecea4-14d5-4fc6-a43e-d319f3a4a8e0",
+        "timestamp": 1795687631063
+      }
+    ],
+    "9.1 Write deck/card CRUD, shuffle, and stats helpers in `src/utils/cardUtils.ts`": [
+      {
+        "executionId": "181ad4c8-6661-457f-972b-c64a86e828c3",
+        "chatSessionId": "sess_a72ecea4-14d5-4fc6-a43e-d319f3a4a8e0",
+        "timestamp": 1795686156535
+      },
+      {
+        "executionId": "181ad4c8-6661-457f-972b-c64a86e828c3",
+        "chatSessionId": "sess_a72ecea4-14d5-4fc6-a43e-d319f3a4a8e0",
+        "timestamp": 1795687633259
+      },
+      {
+        "executionId": "181ad4c8-6661-457f-972b-c64a86e828c3",
+        "chatSessionId": "sess_a72ecea4-14d5-4fc6-a43e-d319f3a4a8e0",
+        "timestamp": 1795688018431
+      }
+    ],
+    "10. Checkpoint — core utilities complete": [
+      {
+        "executionId": "181ad4c8-6661-457f-972b-c64a86e828c3",
+        "chatSessionId": "sess_a72ecea4-14d5-4fc6-a43e-d319f3a4a8e0",
+        "timestamp": 1795686156541
+      },
+      {
+        "executionId": "181ad4c8-6661-457f-972b-c64a86e828c3",
+        "chatSessionId": "sess_a72ecea4-14d5-4fc6-a43e-d319f3a4a8e0",
+        "timestamp": 1795688020453
+      },
+      {
+        "executionId": "181ad4c8-6661-457f-972b-c64a86e828c3",
+        "chatSessionId": "sess_a72ecea4-14d5-4fc6-a43e-d319f3a4a8e0",
+        "timestamp": 1795688048539
+      }
+    ],
+    "11.1 Create `src/components/BiosScreen.tsx`": [
+      {
+        "executionId": "181ad4c8-6661-457f-972b-c64a86e828c3",
+        "chatSessionId": "sess_a72ecea4-14d5-4fc6-a43e-d319f3a4a8e0",
+        "timestamp": 1795686156547
+      },
+      {
+        "executionId": "181ad4c8-6661-457f-972b-c64a86e828c3",
+        "chatSessionId": "sess_a72ecea4-14d5-4fc6-a43e-d319f3a4a8e0",
+        "timestamp": 1795688052282
+      },
+      {
+        "executionId": "181ad4c8-6661-457f-972b-c64a86e828c3",
+        "chatSessionId": "sess_a72ecea4-14d5-4fc6-a43e-d319f3a4a8e0",
+        "timestamp": 1795688126870
+      }
+    ],
+    "11.2 Create `src/components/TopBar.tsx`": [
+      {
+        "executionId": "181ad4c8-6661-457f-972b-c64a86e828c3",
+        "chatSessionId": "sess_a72ecea4-14d5-4fc6-a43e-d319f3a4a8e0",
+        "timestamp": 1795686156554
+      },
+      {
+        "executionId": "181ad4c8-6661-457f-972b-c64a86e828c3",
+        "chatSessionId": "sess_a72ecea4-14d5-4fc6-a43e-d319f3a4a8e0",
+        "timestamp": 1795688053919
+      },
+      {
+        "executionId": "181ad4c8-6661-457f-972b-c64a86e828c3",
+        "chatSessionId": "sess_a72ecea4-14d5-4fc6-a43e-d319f3a4a8e0",
+        "timestamp": 1795688129119
+      }
+    ],
+    "11.3 Create `src/components/OutputPane.tsx`": [
+      {
+        "executionId": "181ad4c8-6661-457f-972b-c64a86e828c3",
+        "chatSessionId": "sess_a72ecea4-14d5-4fc6-a43e-d319f3a4a8e0",
+        "timestamp": 1795686156562
+      },
+      {
+        "executionId": "181ad4c8-6661-457f-972b-c64a86e828c3",
+        "chatSessionId": "sess_a72ecea4-14d5-4fc6-a43e-d319f3a4a8e0",
+        "timestamp": 1795688055474
+      },
+      {
+        "executionId": "181ad4c8-6661-457f-972b-c64a86e828c3",
+        "chatSessionId": "sess_a72ecea4-14d5-4fc6-a43e-d319f3a4a8e0",
+        "timestamp": 1795688131282
+      }
+    ],
+    "11.4 Create `src/components/CommandInput.tsx`": [
+      {
+        "executionId": "181ad4c8-6661-457f-972b-c64a86e828c3",
+        "chatSessionId": "sess_a72ecea4-14d5-4fc6-a43e-d319f3a4a8e0",
+        "timestamp": 1795686156569
+      },
+      {
+        "executionId": "181ad4c8-6661-457f-972b-c64a86e828c3",
+        "chatSessionId": "sess_a72ecea4-14d5-4fc6-a43e-d319f3a4a8e0",
+        "timestamp": 1795688056980
+      },
+      {
+        "executionId": "181ad4c8-6661-457f-972b-c64a86e828c3",
+        "chatSessionId": "sess_a72ecea4-14d5-4fc6-a43e-d319f3a4a8e0",
+        "timestamp": 1795688133358
+      }
+    ],
+    "11.5 Create `src/components/Terminal.tsx`": [
+      {
+        "executionId": "181ad4c8-6661-457f-972b-c64a86e828c3",
+        "chatSessionId": "sess_a72ecea4-14d5-4fc6-a43e-d319f3a4a8e0",
+        "timestamp": 1795686156577
+      },
+      {
+        "executionId": "181ad4c8-6661-457f-972b-c64a86e828c3",
+        "chatSessionId": "sess_a72ecea4-14d5-4fc6-a43e-d319f3a4a8e0",
+        "timestamp": 1795688135622
+      },
+      {
+        "executionId": "181ad4c8-6661-457f-972b-c64a86e828c3",
+        "chatSessionId": "sess_a72ecea4-14d5-4fc6-a43e-d319f3a4a8e0",
+        "timestamp": 1795688177107
+      }
+    ],
+    "11.6 Create `src/App.tsx`": [
+      {
+        "executionId": "181ad4c8-6661-457f-972b-c64a86e828c3",
+        "chatSessionId": "sess_a72ecea4-14d5-4fc6-a43e-d319f3a4a8e0",
+        "timestamp": 1795686156584
+      },
+      {
+        "executionId": "181ad4c8-6661-457f-972b-c64a86e828c3",
+        "chatSessionId": "sess_a72ecea4-14d5-4fc6-a43e-d319f3a4a8e0",
+        "timestamp": 1795688178777
+      },
+      {
+        "executionId": "181ad4c8-6661-457f-972b-c64a86e828c3",
+        "chatSessionId": "sess_a72ecea4-14d5-4fc6-a43e-d319f3a4a8e0",
+        "timestamp": 1795688543528
+      }
+    ],
+    "12.1 Create `src/components/ThemeModule.tsx`": [
+      {
+        "executionId": "181ad4c8-6661-457f-972b-c64a86e828c3",
+        "chatSessionId": "sess_a72ecea4-14d5-4fc6-a43e-d319f3a4a8e0",
+        "timestamp": 1795686156590
+      },
+      {
+        "executionId": "181ad4c8-6661-457f-972b-c64a86e828c3",
+        "chatSessionId": "sess_a72ecea4-14d5-4fc6-a43e-d319f3a4a8e0",
+        "timestamp": 1795688548414
+      },
+      {
+        "executionId": "181ad4c8-6661-457f-972b-c64a86e828c3",
+        "chatSessionId": "sess_a72ecea4-14d5-4fc6-a43e-d319f3a4a8e0",
+        "timestamp": 1795688650097
+      }
+    ],
+    "12.2 Create `src/components/SoundModule.tsx`": [
+      {
+        "executionId": "181ad4c8-6661-457f-972b-c64a86e828c3",
+        "chatSessionId": "sess_a72ecea4-14d5-4fc6-a43e-d319f3a4a8e0",
+        "timestamp": 1795686156596
+      },
+      {
+        "executionId": "181ad4c8-6661-457f-972b-c64a86e828c3",
+        "chatSessionId": "sess_a72ecea4-14d5-4fc6-a43e-d319f3a4a8e0",
+        "timestamp": 1795688555587
+      },
+      {
+        "executionId": "181ad4c8-6661-457f-972b-c64a86e828c3",
+        "chatSessionId": "sess_a72ecea4-14d5-4fc6-a43e-d319f3a4a8e0",
+        "timestamp": 1795688654026
+      }
+    ],
+    "13.1 Create `src/components/NotesModule.tsx` with list and new-note views": [
+      {
+        "executionId": "181ad4c8-6661-457f-972b-c64a86e828c3",
+        "chatSessionId": "sess_a72ecea4-14d5-4fc6-a43e-d319f3a4a8e0",
+        "timestamp": 1795686156602
+      },
+      {
+        "executionId": "181ad4c8-6661-457f-972b-c64a86e828c3",
+        "chatSessionId": "sess_a72ecea4-14d5-4fc6-a43e-d319f3a4a8e0",
+        "timestamp": 1795688657384
+      },
+      {
+        "executionId": "3c1f5587-a3b9-407c-87aa-e64ebd354e63",
+        "chatSessionId": "sess_a72ecea4-14d5-4fc6-a43e-d319f3a4a8e0",
+        "timestamp": 1795691628251
+      },
+      {
+        "executionId": "3c1f5587-a3b9-407c-87aa-e64ebd354e63",
+        "chatSessionId": "sess_a72ecea4-14d5-4fc6-a43e-d319f3a4a8e0",
+        "timestamp": 1795691713402
+      }
+    ],
+    "13.2 Add edit and search views to `NotesModule.tsx`": [
+      {
+        "executionId": "181ad4c8-6661-457f-972b-c64a86e828c3",
+        "chatSessionId": "sess_a72ecea4-14d5-4fc6-a43e-d319f3a4a8e0",
+        "timestamp": 1795686156610
+      },
+      {
+        "executionId": "3c1f5587-a3b9-407c-87aa-e64ebd354e63",
+        "chatSessionId": "sess_a72ecea4-14d5-4fc6-a43e-d319f3a4a8e0",
+        "timestamp": 1795691715645
+      },
+      {
+        "executionId": "3c1f5587-a3b9-407c-87aa-e64ebd354e63",
+        "chatSessionId": "sess_a72ecea4-14d5-4fc6-a43e-d319f3a4a8e0",
+        "timestamp": 1795691796366
+      }
+    ],
+    "14.1 Create `src/components/FocusModule.tsx` with preset selection and countdown": [
+      {
+        "executionId": "181ad4c8-6661-457f-972b-c64a86e828c3",
+        "chatSessionId": "sess_a72ecea4-14d5-4fc6-a43e-d319f3a4a8e0",
+        "timestamp": 1795686156616
+      },
+      {
+        "executionId": "3c1f5587-a3b9-407c-87aa-e64ebd354e63",
+        "chatSessionId": "sess_a72ecea4-14d5-4fc6-a43e-d319f3a4a8e0",
+        "timestamp": 1795691717662
+      },
+      {
+        "executionId": "3c1f5587-a3b9-407c-87aa-e64ebd354e63",
+        "chatSessionId": "sess_a72ecea4-14d5-4fc6-a43e-d319f3a4a8e0",
+        "timestamp": 1795691798527
+      }
+    ],
+    "14.2 Add phase transitions, session recording, and history to `FocusModule.tsx`": [
+      {
+        "executionId": "181ad4c8-6661-457f-972b-c64a86e828c3",
+        "chatSessionId": "sess_a72ecea4-14d5-4fc6-a43e-d319f3a4a8e0",
+        "timestamp": 1795686156623
+      },
+      {
+        "executionId": "3c1f5587-a3b9-407c-87aa-e64ebd354e63",
+        "chatSessionId": "sess_a72ecea4-14d5-4fc6-a43e-d319f3a4a8e0",
+        "timestamp": 1795691800961
+      },
+      {
+        "executionId": "d6ecd51a-cd1c-436f-881f-d5b3b1b541de",
+        "chatSessionId": "sess_a72ecea4-14d5-4fc6-a43e-d319f3a4a8e0",
+        "timestamp": 1796105653909
+      },
+      {
+        "executionId": "d6ecd51a-cd1c-436f-881f-d5b3b1b541de",
+        "chatSessionId": "sess_a72ecea4-14d5-4fc6-a43e-d319f3a4a8e0",
+        "timestamp": 1796107763349
+      },
+      {
+        "executionId": "d6ecd51a-cd1c-436f-881f-d5b3b1b541de",
+        "chatSessionId": "sess_a72ecea4-14d5-4fc6-a43e-d319f3a4a8e0",
+        "timestamp": 1796107809070
+      }
+    ],
+    "15.1 Create `src/components/CardsModule.tsx` with deck list and deck detail views": [
+      {
+        "executionId": "181ad4c8-6661-457f-972b-c64a86e828c3",
+        "chatSessionId": "sess_a72ecea4-14d5-4fc6-a43e-d319f3a4a8e0",
+        "timestamp": 1795686156631
+      },
+      {
+        "executionId": "3c1f5587-a3b9-407c-87aa-e64ebd354e63",
+        "chatSessionId": "sess_a72ecea4-14d5-4fc6-a43e-d319f3a4a8e0",
+        "timestamp": 1795691802900
+      },
+      {
+        "executionId": "d6ecd51a-cd1c-436f-881f-d5b3b1b541de",
+        "chatSessionId": "sess_a72ecea4-14d5-4fc6-a43e-d319f3a4a8e0",
+        "timestamp": 1796105653927
+      },
+      {
+        "executionId": "d6ecd51a-cd1c-436f-881f-d5b3b1b541de",
+        "chatSessionId": "sess_a72ecea4-14d5-4fc6-a43e-d319f3a4a8e0",
+        "timestamp": 1796107762874
+      }
+    ],
+    "15.2 Add quiz and quiz-summary views to `CardsModule.tsx`": [
+      {
+        "executionId": "181ad4c8-6661-457f-972b-c64a86e828c3",
+        "chatSessionId": "sess_a72ecea4-14d5-4fc6-a43e-d319f3a4a8e0",
+        "timestamp": 1795686156637
+      },
+      {
+        "executionId": "d6ecd51a-cd1c-436f-881f-d5b3b1b541de",
+        "chatSessionId": "sess_a72ecea4-14d5-4fc6-a43e-d319f3a4a8e0",
+        "timestamp": 1796107815578
+      },
+      {
+        "executionId": "d6ecd51a-cd1c-436f-881f-d5b3b1b541de",
+        "chatSessionId": "sess_a72ecea4-14d5-4fc6-a43e-d319f3a4a8e0",
+        "timestamp": 1796107866285
+      }
+    ],
+    "16. Checkpoint — all modules complete": [
+      {
+        "executionId": "181ad4c8-6661-457f-972b-c64a86e828c3",
+        "chatSessionId": "sess_a72ecea4-14d5-4fc6-a43e-d319f3a4a8e0",
+        "timestamp": 1795686156644
+      },
+      {
+        "executionId": "d6ecd51a-cd1c-436f-881f-d5b3b1b541de",
+        "chatSessionId": "sess_a72ecea4-14d5-4fc6-a43e-d319f3a4a8e0",
+        "timestamp": 1796107869503
+      },
+      {
+        "executionId": "d6ecd51a-cd1c-436f-881f-d5b3b1b541de",
+        "chatSessionId": "sess_a72ecea4-14d5-4fc6-a43e-d319f3a4a8e0",
+        "timestamp": 1796107892990
+      }
+    ],
+    "17. Wire global CSS and theme system": [
+      {
+        "executionId": "181ad4c8-6661-457f-972b-c64a86e828c3",
+        "chatSessionId": "sess_a72ecea4-14d5-4fc6-a43e-d319f3a4a8e0",
+        "timestamp": 1795686156650
+      },
+      {
+        "executionId": "d6ecd51a-cd1c-436f-881f-d5b3b1b541de",
+        "chatSessionId": "sess_a72ecea4-14d5-4fc6-a43e-d319f3a4a8e0",
+        "timestamp": 1796107895620
+      },
+      {
+        "executionId": "d6ecd51a-cd1c-436f-881f-d5b3b1b541de",
+        "chatSessionId": "sess_a72ecea4-14d5-4fc6-a43e-d319f3a4a8e0",
+        "timestamp": 1796107940298
+      }
+    ],
+    "18. Implement `help` and `export` command actions in `App.tsx`": [
+      {
+        "executionId": "181ad4c8-6661-457f-972b-c64a86e828c3",
+        "chatSessionId": "sess_a72ecea4-14d5-4fc6-a43e-d319f3a4a8e0",
+        "timestamp": 1795686156657
+      },
+      {
+        "executionId": "d6ecd51a-cd1c-436f-881f-d5b3b1b541de",
+        "chatSessionId": "sess_a72ecea4-14d5-4fc6-a43e-d319f3a4a8e0",
+        "timestamp": 1796107942848
+      },
+      {
+        "executionId": "d6ecd51a-cd1c-436f-881f-d5b3b1b541de",
+        "chatSessionId": "sess_a72ecea4-14d5-4fc6-a43e-d319f3a4a8e0",
+        "timestamp": 1796107991689
+      }
+    ],
+    "19. Final checkpoint — build gate": [
+      {
+        "executionId": "181ad4c8-6661-457f-972b-c64a86e828c3",
+        "chatSessionId": "sess_a72ecea4-14d5-4fc6-a43e-d319f3a4a8e0",
+        "timestamp": 1795686156663
+      },
+      {
+        "executionId": "d6ecd51a-cd1c-436f-881f-d5b3b1b541de",
+        "chatSessionId": "sess_a72ecea4-14d5-4fc6-a43e-d319f3a4a8e0",
+        "timestamp": 1796107994173
+      },
+      {
+        "executionId": "d6ecd51a-cd1c-436f-881f-d5b3b1b541de",
+        "chatSessionId": "sess_a72ecea4-14d5-4fc6-a43e-d319f3a4a8e0",
+        "timestamp": 1796108014252
+      }
+    ],
+    "2. Define core types, constants, and default content": [
+      {
+        "executionId": "181ad4c8-6661-457f-972b-c64a86e828c3",
+        "chatSessionId": "sess_a72ecea4-14d5-4fc6-a43e-d319f3a4a8e0",
+        "timestamp": 1795686836093
+      }
+    ],
+    "3. Implement `storage.ts` utility": [
+      {
+        "executionId": "181ad4c8-6661-457f-972b-c64a86e828c3",
+        "chatSessionId": "sess_a72ecea4-14d5-4fc6-a43e-d319f3a4a8e0",
+        "timestamp": 1795686898477
+      }
+    ],
+    "4. Implement `starterData.ts` utility": [
+      {
+        "executionId": "181ad4c8-6661-457f-972b-c64a86e828c3",
+        "chatSessionId": "sess_a72ecea4-14d5-4fc6-a43e-d319f3a4a8e0",
+        "timestamp": 1795686932078
+      }
+    ],
+    "5. Implement `commandRouter.ts` utility": [
+      {
+        "executionId": "181ad4c8-6661-457f-972b-c64a86e828c3",
+        "chatSessionId": "sess_a72ecea4-14d5-4fc6-a43e-d319f3a4a8e0",
+        "timestamp": 1795686975088
+      }
+    ],
+    "6. Implement `exportImport.ts` utility": [
+      {
+        "executionId": "181ad4c8-6661-457f-972b-c64a86e828c3",
+        "chatSessionId": "sess_a72ecea4-14d5-4fc6-a43e-d319f3a4a8e0",
+        "timestamp": 1795687014126
+      }
+    ],
+    "8. Implement note-management utilities": [
+      {
+        "executionId": "181ad4c8-6661-457f-972b-c64a86e828c3",
+        "chatSessionId": "sess_a72ecea4-14d5-4fc6-a43e-d319f3a4a8e0",
+        "timestamp": 1795687631074
+      }
+    ],
+    "9. Implement flashcard and deck utilities": [
+      {
+        "executionId": "181ad4c8-6661-457f-972b-c64a86e828c3",
+        "chatSessionId": "sess_a72ecea4-14d5-4fc6-a43e-d319f3a4a8e0",
+        "timestamp": 1795688018443
+      }
+    ],
+    "11. Implement shell components: `App.tsx`, `BiosScreen.tsx`, `Terminal.tsx`": [
+      {
+        "executionId": "181ad4c8-6661-457f-972b-c64a86e828c3",
+        "chatSessionId": "sess_a72ecea4-14d5-4fc6-a43e-d319f3a4a8e0",
+        "timestamp": 1795688543564
+      }
+    ],
+    "12. Implement `ThemeModule.tsx` and `SoundModule.tsx`": [
+      {
+        "executionId": "181ad4c8-6661-457f-972b-c64a86e828c3",
+        "chatSessionId": "sess_a72ecea4-14d5-4fc6-a43e-d319f3a4a8e0",
+        "timestamp": 1795688654065
+      }
+    ],
+    "13. Implement `NotesModule.tsx`": [
+      {
+        "executionId": "3c1f5587-a3b9-407c-87aa-e64ebd354e63",
+        "chatSessionId": "sess_a72ecea4-14d5-4fc6-a43e-d319f3a4a8e0",
+        "timestamp": 1795691796374
+      }
+    ],
+    "14. Implement `FocusModule.tsx`": [
+      {
+        "executionId": "d6ecd51a-cd1c-436f-881f-d5b3b1b541de",
+        "chatSessionId": "sess_a72ecea4-14d5-4fc6-a43e-d319f3a4a8e0",
+        "timestamp": 1796107809079
+      }
+    ],
+    "15. Implement `CardsModule.tsx`": [
+      {
+        "executionId": "d6ecd51a-cd1c-436f-881f-d5b3b1b541de",
+        "chatSessionId": "sess_a72ecea4-14d5-4fc6-a43e-d319f3a4a8e0",
+        "timestamp": 1796107866292
+      }
+    ]
+  }
+}
