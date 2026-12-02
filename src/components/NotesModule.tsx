@@ -8,6 +8,7 @@ import type { Note, Theme } from '../data/types';
 interface NotesModuleProps {
   theme: Theme;
   onClose: () => void;
+  onCompile?: (noteId: string) => void;
 }
 
 type NotesView = 'list' | 'edit' | 'new' | 'search';
@@ -24,8 +25,9 @@ function formatDate(iso: string): string {
   }
 }
 
-export default function NotesModule({ onClose }: NotesModuleProps) {
+export default function NotesModule({ onClose, onCompile }: NotesModuleProps) {
   const [view, setView] = useState<NotesView>('list');
+  const [compileError, setCompileError] = useState(false);
   const [notes, setNotes] = useState<Note[]>([]);
   const [selectedNote, setSelectedNote] = useState<Note | null>(null);
 
@@ -55,6 +57,11 @@ export default function NotesModule({ onClose }: NotesModuleProps) {
   useEffect(() => {
     loadNotes();
   }, []);
+
+  // Clear the list-view compile error whenever the view changes
+  useEffect(() => {
+    setCompileError(false);
+  }, [view]);
 
   // Focus the title input whenever the new-note view becomes active
   useEffect(() => {
@@ -209,6 +216,12 @@ export default function NotesModule({ onClose }: NotesModuleProps) {
             onClick={() => exportNoteAsMarkdown(selectedNote!)}
           >
             [Export .md]
+          </button>
+          <button
+            className="notes-module__btn"
+            onClick={() => onCompile?.(selectedNote!.id)}
+          >
+            [C] Compile
           </button>
           <button className="notes-module__btn" onClick={() => setView('list')}>
             [Cancel]
@@ -373,10 +386,19 @@ export default function NotesModule({ onClose }: NotesModuleProps) {
         <button className="notes-module__btn" onClick={() => setView('search')}>
           [S] Search
         </button>
+        <button className="notes-module__btn" onClick={() => setCompileError(true)}>
+          [C] Compile
+        </button>
         <button className="notes-module__btn" onClick={onClose}>
           [ESC] Back
         </button>
       </div>
+
+      {compileError && (
+        <div className="notes-module__error">
+          No note selected. Open a note and press [C] Compile.
+        </div>
+      )}
 
       <div className="notes-module__list">
         {notes.length === 0 ? (
@@ -403,6 +425,12 @@ export default function NotesModule({ onClose }: NotesModuleProps) {
                   onClick={() => handleEdit(note)}
                 >
                   [E]dit
+                </button>
+                <button
+                  className="notes-module__btn notes-module__btn--inline"
+                  onClick={() => onCompile?.(note.id)}
+                >
+                  [C]ompile
                 </button>
                 <button
                   className="notes-module__btn notes-module__btn--inline"

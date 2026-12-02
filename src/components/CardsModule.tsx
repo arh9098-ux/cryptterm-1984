@@ -6,8 +6,10 @@ import {
   deleteFlashcard,
   computeDeckStats,
   shuffleCards,
-  updateMasteryLevel,
+  rateFlashcard,
 } from '../utils/cardUtils';
+import { todayLocalDateString } from '../utils/sm2';
+import { filterDueCards } from '../utils/dueFilter';
 import { readJson } from '../utils/storage';
 import { STORAGE_KEYS } from '../data/types';
 import type { Deck, Flashcard, Theme } from '../data/types';
@@ -40,6 +42,8 @@ export default function CardsModule({ onClose }: CardsModuleProps) {
   const [quizIndex, setQuizIndex] = useState(0);
   const [revealed, setRevealed] = useState(false);
   const [ratings, setRatings] = useState<number[]>([]);
+  const [quizAll, setQuizAll] = useState(false);
+  const [dueMsg, setDueMsg] = useState(false);
 
   function reload() {
     setDecks(readJson<Deck[]>(STORAGE_KEYS.decks, []));
@@ -98,6 +102,7 @@ export default function CardsModule({ onClose }: CardsModuleProps) {
 
   function openDeck(id: string) {
     setSelectedDeckId(id);
+    setDueMsg(false);
     setShowAddCard(false);
     setCardError(false);
     setView('deckDetail');
@@ -105,12 +110,24 @@ export default function CardsModule({ onClose }: CardsModuleProps) {
 
   function backToList() {
     setView('deckList');
+    setDueMsg(false);
     setSelectedDeckId(null);
     setShowAddCard(false);
     reload();
   }
 
+  function startDueToday(pool: Flashcard[], all: boolean) {
+    const due = filterDueCards(pool, todayLocalDateString());
+    if (due.length === 0) {
+      setDueMsg(true);
+      return;
+    }
+    setQuizAll(all);
+    startQuiz(due);
+  }
+
   function startQuiz(deckCards: Flashcard[]) {
+    setDueMsg(false);
     setQuizCards(shuffleCards(deckCards));
     setQuizIndex(0);
     setRevealed(false);
@@ -121,7 +138,7 @@ export default function CardsModule({ onClose }: CardsModuleProps) {
   function rateCard(rating: number) {
     const card = quizCards[quizIndex];
     if (!card) return;
-    updateMasteryLevel(card.id, rating);
+    rateFlashcard(card.id, rating, todayLocalDateString());
     setRatings((r) => [...r, rating]);
     setRevealed(false);
     if (quizIndex + 1 >= quizCards.length) {
@@ -133,7 +150,13 @@ export default function CardsModule({ onClose }: CardsModuleProps) {
 
   function quitQuiz() {
     reload();
-    setView('deckDetail');
+    if (quizAll) {
+      setQuizAll(false);
+      setSelectedDeckId(null);
+      setView('deckList');
+    } else {
+      setView('deckDetail');
+    }
   }
 
   useEffect(() => {
@@ -148,15 +171,16 @@ export default function CardsModule({ onClose }: CardsModuleProps) {
   const selectedDeck = decks.find((d) => d.id === selectedDeckId) ?? null;
 
   // ---- Deck detail ----
-  if ((view === 'deckDetail' || view === 'quiz' || view === 'quizSummary') && selectedDeck) {
-    const deckCards = cards.filter((c) => c.deckId === selectedDeck.id);
+  const quizTitle = quizAll ? 'ALL DECKS' : (selectedDeck?.name ?? '');
+  if ((view === 'deckDetail' || view === 'quiz' || view === 'quizSummary') && (selectedDeck || quizAll)) {
+    const deckCards = selectedDeck ? cards.filter((c) => c.deckId === selectedDeck.id) : [];
 
     if (view === 'quiz') {
       const card = quizCards[quizIndex];
       if (!card) {
         return (
           <div className="cards-module">
-            <div className="cards-module__header">[ QUIZ: {selectedDeck.name} ]</div>
+            <div className="cards-module__header">[ QUIZ: {quizTitle} ]</div>
             <div className="cards-module__empty">No cards to review.</div>
             <div className="cards-module__toolbar">
               <button className="cards-module__btn" onClick={quitQuiz}>
@@ -168,7 +192,7 @@ export default function CardsModule({ onClose }: CardsModuleProps) {
       }
       return (
         <div className="cards-module">
-          <div className="cards-module__header">[ QUIZ: {selectedDeck.name} ]</div>
+          <div className="cards-module__header">[ QUIZ: {quizTitle} ]</div>
           <div className="cards-module__meta">
             Card {quizIndex + 1} of {quizCards.length}
           </div>
@@ -201,7 +225,7 @@ export default function CardsModule({ onClose }: CardsModuleProps) {
       for (const r of ratings) dist[r]++;
       return (
         <div className="cards-module">
-          <div className="cards-module__header">[ QUIZ COMPLETE: {selectedDeck.name} ]</div>
+          <div className="cards-module__header">[ QUIZ COMPLETE: {quizTitle} ]</div>
           <div className="cards-module__meta">
             {ratings.length} {ratings.length === 1 ? 'card' : 'cards'} reviewed
           </div>
@@ -217,6 +241,7 @@ export default function CardsModule({ onClose }: CardsModuleProps) {
       );
     }
 
+    if (!selectedDeck) return null;
     const stats = computeDeckStats(deckCards);
 
     return (
@@ -240,10 +265,19 @@ export default function CardsModule({ onClose }: CardsModuleProps) {
           >
             [Quiz]
           </button>
+          <button
+            className="cards-module__btn"
+            onClick={() => startDueToday(deckCards, false)}
+            disabled={deckCards.length === 0}
+          >
+            [Due Today]
+          </button>
           <button className="cards-module__btn" onClick={backToList}>
             [&lt;-] Back
           </button>
         </div>
+
+        {dueMsg && <div className="cards-module__empty">No cards are due today.</div>}
 
         {showAddCard && (
           <div className="cards-module__form">
@@ -325,6 +359,13 @@ export default function CardsModule({ onClose }: CardsModuleProps) {
         <button className="cards-module__btn" onClick={() => setShowNewDeck((s) => !s)}>
           [+] New Deck
         </button>
+        <button
+          className="cards-module__btn"
+          onClick={() => startDueToday(cards, true)}
+          disabled={cards.length === 0}
+        >
+          [Due Today (All)]
+        </button>
         <button className="cards-module__btn" onClick={onClose}>
           [ESC] Back
         </button>
@@ -364,6 +405,8 @@ export default function CardsModule({ onClose }: CardsModuleProps) {
         </div>
       )}
 
+      {dueMsg && <div className="cards-module__empty">No cards are due today.</div>}
+
       <div className="cards-module__list">
         {decks.length === 0 ? (
           <div className="cards-module__empty">
@@ -383,6 +426,16 @@ export default function CardsModule({ onClose }: CardsModuleProps) {
                   onClick={() => openDeck(deck.id)}
                 >
                   [Open]
+                </button>
+                <button
+                  className="cards-module__btn cards-module__btn--inline"
+                  onClick={() => {
+                    setSelectedDeckId(deck.id);
+                    startDueToday(cards.filter((c) => c.deckId === deck.id), false);
+                  }}
+                  disabled={count === 0}
+                >
+                  [Due Today]
                 </button>
                 <button
                   className="cards-module__btn cards-module__btn--inline"

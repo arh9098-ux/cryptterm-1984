@@ -8,7 +8,7 @@ export const THEME_COLORS: Record<Theme, string> = {
 } as const;
 
 // ---- Active Module ----
-export type ActiveModule = 'terminal' | 'notes' | 'focus' | 'cards' | 'theme' | 'sound';
+export type ActiveModule = 'terminal' | 'notes' | 'focus' | 'cards' | 'theme' | 'sound' | 'stats';
 
 // ---- Notes ----
 export interface Note {
@@ -41,6 +41,10 @@ export interface Flashcard {
   front: string;
   back: string;
   masteryLevel: number; // 0–5 inclusive
+  interval?: number;        // days, integer >= 0
+  easeFactor?: number;      // >= 1.3
+  repetitions?: number;     // integer >= 0
+  nextReviewDate?: string;  // local date YYYY-MM-DD
 }
 
 export interface Deck {
@@ -69,10 +73,16 @@ export interface JsonBackup {
 }
 
 // ---- Terminal Output ----
+export interface TextSegment {
+  text: string;
+  highlight: boolean;
+}
+
 export interface OutputLine {
   id: string;
   text: string;
   isError?: boolean;
+  segments?: TextSegment[];
 }
 
 // ---- LocalStorage Key Map ----
@@ -87,4 +97,5 @@ export const STORAGE_KEYS = {
   sessions: 'ct84_sessions',
   decks: 'ct84_decks',
   flashcards: 'ct84_flashcards',
+  history: 'ct84_history',
 } as const;

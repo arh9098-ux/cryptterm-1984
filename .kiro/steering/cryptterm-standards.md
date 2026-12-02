@@ -37,6 +37,11 @@ Every feature must be reachable via **both** of the following input paths. Imple
 | Cards     | `cards`       | `[F3] Cards`     |
 | Theme     | `theme`       | `[F4] Theme`     |
 | Sound     | `sound`       | `[F5] Sound`     |
+| Stats     | `stats`       | `[F6] Stats`     |
+| Compile   | `compile <note>` | `[C] Compile` (inside Notes) |
+| List      | `ls`          | *(command only)* |
+| Read      | `cat <title>` | *(command only)* |
+| Search    | `grep <query>` | *(command only)* |
 | Help      | `help`        | *(command only)* |
 | Scanlines | `scanlines`   | *(command only)* |
 | Export    | `export`      | *(command only)* |

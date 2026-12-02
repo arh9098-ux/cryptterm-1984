@@ -91,7 +91,17 @@ const DEFAULT_SETTINGS: AppSettings = {
  */
 export function loadAllData(): JsonBackup {
   // Settings are stored as individual scalar keys; reconstruct the object.
-  const theme = readJson<AppSettings['theme']>(STORAGE_KEYS.theme, DEFAULT_SETTINGS.theme);
+  // Theme is stored as a plain string (see saveAllData), not JSON.
+  let themeRaw: string | null = null;
+  try {
+    themeRaw = localStorage.getItem(STORAGE_KEYS.theme);
+  } catch {
+    themeRaw = null;
+  }
+  const theme: AppSettings['theme'] =
+    themeRaw === 'green' || themeRaw === 'amber' || themeRaw === 'ghost'
+      ? themeRaw
+      : DEFAULT_SETTINGS.theme;
   const scanlinesRaw = localStorage.getItem(STORAGE_KEYS.scanlines);
   const scanlines = scanlinesRaw === '1';
   const audioRaw = localStorage.getItem(STORAGE_KEYS.audio);

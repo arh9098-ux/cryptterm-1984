@@ -956,3 +956,9 @@ textarea:focus-visible {
   padding-top: 0.75rem;
   border-top: 1px dashed var(--theme-color);
 }
+
+/* ---- Grep highlight ---- */
+.output-line__highlight {
+  background-color: var(--theme-color);
+  color: #070b07;
+}

@@ -6,6 +6,7 @@ import SoundModule from './SoundModule';
 import NotesModule from './NotesModule';
 import FocusModule from './FocusModule';
 import CardsModule from './CardsModule';
+import StatsModule from './StatsModule';
 import { THEME_COLORS } from '../data/types';
 import type { Theme, ActiveModule, OutputLine } from '../data/types';
 
@@ -23,6 +24,9 @@ interface TerminalProps {
   // Sound module
   audioEnabled: boolean;
   onAudioToggle: () => void;
+  // Compile and autocomplete hooks
+  onCompile?: (noteId: string) => void;
+  onShowCandidates?: (candidates: string[]) => void;
 }
 
 export default function Terminal({
@@ -37,6 +41,8 @@ export default function Terminal({
   onThemeSelect,
   audioEnabled,
   onAudioToggle,
+  onCompile,
+  onShowCandidates,
 }: TerminalProps) {
   return (
     <div
@@ -48,7 +54,11 @@ export default function Terminal({
       {activeModule === 'terminal' ? (
         <div className="terminal__body">
           <OutputPane lines={lines} />
-          <CommandInput onSubmit={onCommand} theme={theme} />
+          <CommandInput
+            onSubmit={onCommand}
+            theme={theme}
+            onShowCandidates={onShowCandidates}
+          />
         </div>
       ) : activeModule === 'theme' ? (
         <div className="terminal__body">
@@ -68,7 +78,11 @@ export default function Terminal({
         </div>
       ) : activeModule === 'notes' ? (
         <div className="terminal__body">
-          <NotesModule theme={theme} onClose={onModuleClose} />
+          <NotesModule
+            theme={theme}
+            onClose={onModuleClose}
+            onCompile={onCompile}
+          />
         </div>
       ) : activeModule === 'focus' ? (
         <div className="terminal__body">
@@ -81,6 +95,10 @@ export default function Terminal({
       ) : activeModule === 'cards' ? (
         <div className="terminal__body">
           <CardsModule theme={theme} onClose={onModuleClose} />
+        </div>
+      ) : activeModule === 'stats' ? (
+        <div className="terminal__body">
+          <StatsModule onClose={onModuleClose} />
         </div>
       ) : (
         <div className="terminal__body">

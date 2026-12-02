@@ -1,5 +1,6 @@
 import { type Deck, type Flashcard, STORAGE_KEYS } from '../data/types';
 import { readJson, writeJson } from './storage';
+import { applySm2 } from './sm2';
 
 /**
  * Creates a new Deck, appends it to ct84_decks, and returns it.
@@ -95,6 +96,24 @@ export function updateMasteryLevel(id: string, rating: number): void {
   if (index === -1) return;
 
   cards[index] = { ...cards[index], masteryLevel: clampMastery(rating) };
+  writeJson(STORAGE_KEYS.flashcards, cards);
+}
+
+/**
+ * Rates a flashcard: applies an SM-2 step and sets masteryLevel to the clamped
+ * rating, persisting everything in a single write. No-op if the id is unknown.
+ * Requirements: 2.1, 2.6, 9.7
+ */
+export function rateFlashcard(id: string, rating: number, today: string): void {
+  const cards = readJson<Flashcard[]>(STORAGE_KEYS.flashcards, []);
+  const index = cards.findIndex((c) => c.id === id);
+  if (index === -1) return;
+
+  const safeRating = Number.isNaN(rating) ? 0 : rating;
+  cards[index] = {
+    ...applySm2(cards[index], safeRating, today),
+    masteryLevel: clampMastery(safeRating),
+  };
   writeJson(STORAGE_KEYS.flashcards, cards);
 }
 

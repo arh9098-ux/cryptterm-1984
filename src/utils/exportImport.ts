@@ -2,6 +2,38 @@ import type { JsonBackup, Note } from '../data/types';
 
 // ---- Validation ----------------------------------------------------------------
 
+const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
+
+/** Optional SM-2 fields: absent is valid; present must be well-formed. */
+function isValidSm2Fields(card: Record<string, unknown>): boolean {
+  const { interval, easeFactor, repetitions, nextReviewDate } = card;
+  if (
+    interval !== undefined &&
+    !(typeof interval === 'number' && Number.isFinite(interval) && interval >= 0)
+  ) {
+    return false;
+  }
+  if (
+    easeFactor !== undefined &&
+    !(typeof easeFactor === 'number' && Number.isFinite(easeFactor) && easeFactor >= 1.3)
+  ) {
+    return false;
+  }
+  if (
+    repetitions !== undefined &&
+    !(typeof repetitions === 'number' && Number.isInteger(repetitions) && repetitions >= 0)
+  ) {
+    return false;
+  }
+  if (
+    nextReviewDate !== undefined &&
+    !(typeof nextReviewDate === 'string' && DATE_RE.test(nextReviewDate))
+  ) {
+    return false;
+  }
+  return true;
+}
+
 export function validateBackup(raw: unknown): raw is JsonBackup {
   if (raw === null || typeof raw !== 'object') return false;
 
@@ -27,8 +59,10 @@ export function validateBackup(raw: unknown): raw is JsonBackup {
   const flashcards = r['flashcards'] as unknown[];
   for (const card of flashcards) {
     if (card === null || typeof card !== 'object') return false;
-    const level = (card as Record<string, unknown>)['masteryLevel'];
+    const c = card as Record<string, unknown>;
+    const level = c['masteryLevel'];
     if (typeof level !== 'number' || level < 0 || level > 5) return false;
+    if (!isValidSm2Fields(c)) return false;
   }
 
   return true;

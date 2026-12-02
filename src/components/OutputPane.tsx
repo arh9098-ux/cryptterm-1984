@@ -20,7 +20,13 @@ export default function OutputPane({ lines }: OutputPaneProps) {
           className={`output-line${line.isError ? ' output-line--error' : ''}`}
         >
           {line.isError && <span className="output-line__error-prefix">[ERROR] </span>}
-          {line.text}
+          {line.segments
+            ? line.segments.map((seg, i) => (
+                <span key={i} className={seg.highlight ? 'output-line__highlight' : undefined}>
+                  {seg.text}
+                </span>
+              ))
+            : line.text}
         </div>
       ))}
       <div ref={bottomRef} />

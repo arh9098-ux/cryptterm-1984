@@ -12,6 +12,7 @@ const BUTTONS: { label: string; module: ActiveModule }[] = [
   { label: '[F3] Cards', module: 'cards' },
   { label: '[F4] Theme', module: 'theme' },
   { label: '[F5] Sound', module: 'sound' },
+  { label: '[F6] Stats', module: 'stats' },
 ];
 
 export function TopBar({ onActivate }: TopBarProps) {

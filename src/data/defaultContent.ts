@@ -71,6 +71,25 @@ to keep history intact for collaborators.`,
     tags: ['git', 'version-control', 'workflow', 'dev-tools'],
     createdAt: '2024-11-03T14:30:00.000Z',
   },
+  {
+    id: 'd0e1f2a3-b4c5-4789-8abc-890123456789',
+    title: 'Study Skills: Compile Me',
+    body: `Turn this note into flashcards: run \`compile Study Skills\`
+
+Active recall :: Testing yourself from memory instead of rereading
+Spaced repetition :: Reviewing material at increasing intervals
+
+Q: Why does the Pomodoro technique help?
+A: Short focused sprints with breaks reduce fatigue and procrastination.
+
+## Feynman Technique
+Explain a concept in plain words as if teaching a beginner, then fill the gaps you find.
+
+## Interleaving
+Mix different topics in one session instead of blocking one topic at a time.`,
+    tags: ['study', 'learning', 'flashcards'],
+    createdAt: '2024-11-05T10:00:00.000Z',
+  },
 ];
 
 // ---------------------------------------------------------------------------

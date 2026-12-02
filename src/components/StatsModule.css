@@ -1,0 +1,41 @@
+.stats-module {
+  display: flex;
+  flex-direction: column;
+  gap: 1em;
+  font-family: monospace;
+  color: var(--theme-color);
+}
+
+.stats-module__dashboard {
+  margin: 0;
+  font-family: monospace;
+  white-space: pre;
+  overflow-x: auto;
+  color: var(--theme-color);
+  text-shadow:
+    0 0 4px var(--theme-color),
+    0 0 10px var(--theme-color);
+}
+
+.stats-module__actions {
+  display: flex;
+  gap: 1em;
+}
+
+.stats-module__btn {
+  font-family: monospace;
+  background: transparent;
+  color: var(--theme-color);
+  border: 1px solid var(--theme-color);
+  padding: 0.25em 0.75em;
+  cursor: pointer;
+  text-shadow: 0 0 4px var(--theme-color);
+}
+
+.stats-module__btn:hover,
+.stats-module__btn:focus-visible {
+  background: var(--theme-color);
+  color: #070b07;
+  text-shadow: none;
+  outline: none;
+}

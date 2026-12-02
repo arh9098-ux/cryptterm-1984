@@ -1,0 +1,15 @@
+{
+  "name": "CryptTerm 1984",
+  "short_name": "CryptTerm",
+  "description": "A 1980s CRT terminal study workstation. Notes, focus timer, and flashcards, fully offline.",
+  "start_url": "/cryptterm-1984/",
+  "scope": "/cryptterm-1984/",
+  "display": "standalone",
+  "background_color": "#070b07",
+  "theme_color": "#070b07",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" },
+    { "src": "favicon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}
