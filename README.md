@@ -1,5 +1,13 @@
 # CryptTerm 1984
 
+## Screenshots
+
+![CryptTerm 1984 — Screenshot 1](docs/1.png)
+
+![CryptTerm 1984 — Screenshot 2](docs/2.png)
+
+![CryptTerm 1984 — Screenshot 3](docs/3.png)
+
 A 1980s CRT computer terminal, resurrected as an offline-first, distraction-free study workstation that runs entirely in your browser. Built with Kiro for Kiroween 2026 (Resurrection).
 
 ## Features

@@ -10,6 +10,9 @@ import appSource from '../App.tsx?raw';
 // Built from parts so source greps for external URLs stay clean.
 const ORIGIN = ['https', '//example.test'].join(':');
 const SCOPE = `${ORIGIN}/cryptterm-1984/`;
+// Read the cache version from sw.js so a future bump does not break this test.
+const CACHE_VERSION = /CACHE_VERSION = '([^']+)'/.exec(swSource)![1];
+const CURRENT_CACHE = `cryptterm-1984-${CACHE_VERSION}`;
 
 describe('manifest and index.html', () => {
   const manifest = JSON.parse(manifestRaw);
@@ -42,6 +45,10 @@ describe('manifest and index.html', () => {
   it('the welcome banner hint mentions [F1]-[F6]', () => {
     expect(appSource).toContain('click [F1]-[F6] above');
     expect(appSource).not.toContain('[F1]-[F5]');
+  });
+
+  it('cache version was bumped past v1 so returning visitors get the new bundle', () => {
+    expect(CACHE_VERSION).not.toBe('v1');
   });
 
   it('sw.js makes no external network references', () => {
@@ -192,11 +199,13 @@ describe('service worker behavior', () => {
   it('activate removes only older cryptterm caches and claims clients', async () => {
     await sw.run('install');
     sw.caches.set('cryptterm-1984-old', new MockCache());
+    sw.caches.set('cryptterm-1984-v1', new MockCache());
     sw.caches.set('someone-elses-cache', new MockCache());
     await sw.run('activate');
     expect(sw.caches.has('cryptterm-1984-old')).toBe(false);
+    expect(sw.caches.has('cryptterm-1984-v1')).toBe(false);
     expect(sw.caches.has('someone-elses-cache')).toBe(true);
-    expect(sw.caches.has('cryptterm-1984-v1')).toBe(true);
+    expect(sw.caches.has(CURRENT_CACHE)).toBe(true);
     expect(sw.claim).toHaveBeenCalled();
   });
 });
