@@ -5,7 +5,7 @@
 //  - same-origin static assets: cache-first, cached dynamically on first fetch
 // Bump CACHE_VERSION to drop old caches after a deploy that needs a clean slate.
 
-const CACHE_VERSION = 'v1';
+const CACHE_VERSION = 'v2';
 const CACHE_NAME = 'cryptterm-1984-' + CACHE_VERSION;
 
 // Relative to this file, so it works under the /cryptterm-1984/ base path.
